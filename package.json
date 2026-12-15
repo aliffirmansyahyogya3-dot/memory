@@ -1,0 +1,12 @@
+{
+  "name": "ours-memory-notebook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A little flip-through notebook for shared memories",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "page-flip": "^2.0.7"
+  }
+}

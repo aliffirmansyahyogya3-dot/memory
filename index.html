@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8f5f3">
+  <title>Our's Memory — a little notebook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+  <script src="auth.js" defer></script>
+  <script type="module" src="login-beach.js"></script>
+</head>
+<body>
+  <section class="password-gate" id="passwordGate" aria-labelledby="gateTitle">
+    <div class="beach-art" id="beach3d" aria-hidden="true"></div>
+    <div class="gate-card">
+      <div class="gate-lock" aria-hidden="true">♡</div>
+      <p class="gate-eyebrow"></p>
+      <h1 id="gateTitle">tanggal kita jadian??</h1>
+      <p class="gate-copy"></p>
+      <form id="unlockForm">
+        <label class="visually-hidden" for="passcode">Passcode</label>
+        <input id="passcode" name="passcode" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter passcode" maxlength="32" required>
+        <button type="submit" id="unlockButton"> <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="gate-error" id="gateError" role="alert" aria-live="polite"></p>
+      <span class="gate-tree-note"></span>
+    </div>
+  </section>
+  <div id="protectedApp" hidden>
+  <main class="desk">
+    <div class="toolbar" aria-label="Notebook tools">
+      <div class="toolbar-actions">
+        <button class="tool-button" id="editLeftButton" type="button" disabled>Edit left page</button>
+        <button class="tool-button" id="editRightButton" type="button" disabled>Edit right page</button>
+        <button class="tool-button" id="addEmojiButton" type="button">Add emoji</button>
+        <button class="tool-button" id="addPhotoButton" type="button">Add photo</button>
+        <input id="photoFiles" type="file" accept="image/*" multiple hidden>
+        <button class="tool-button add-button" id="addButton" type="button">New page</button>
+        <button class="tool-button settings-button" id="settingsButton" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settingsMenu">&#9881;</button>
+        <div class="settings-menu" id="settingsMenu" hidden>
+          <button type="button" id="soundButton" aria-pressed="true">Sound on</button>
+          <button type="button" id="exportButton">Export memories</button>
+          <button type="button" id="importButton">Import memories</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button type="button" id="resetButton">Reset book</button>
+        </div>
+      </div>
+    </div>
+    <section class="scene" aria-label="Our memory notebook">
+      <div class="notebook closed" id="notebook">
+        <div class="book-cover"></div>
+        <div class="front-cover" id="frontCover" role="button" tabindex="0" aria-label="Open Our's Memory book" aria-expanded="false">
+          <span class="cover-front-design">
+            <span class="cover-frame"></span><span class="cover-sticker sticker-heart">♡</span><span class="cover-spark spark-a">✦</span><span class="cover-spark spark-b">✧</span><span class="cover-spark spark-c">·</span>
+            <span class="cover-bloom" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><em>♥</em></span>
+            <span class="cover-bouquet" aria-hidden="true"><i class="bouquet-stem"></i><i class="bouquet-leaf leaf-one"></i><i class="bouquet-leaf leaf-two"></i><b class="bouquet-flower blossom-one">✿</b><b class="bouquet-flower blossom-two">✿</b><b class="bouquet-flower blossom-three">✿</b><i class="bouquet-wrap"></i></span>
+            <span class="cover-butterfly butterfly-one" aria-hidden="true"><i></i><i></i><b></b></span><span class="cover-butterfly butterfly-two" aria-hidden="true"><i></i><i></i><b></b></span>
+            <span class="cover-title">our's memory</span><span class="cover-caption"></span><span class="cover-bottom-heart">♥</span>
+          </span>
+          <div class="sticker-layer cover-sticker-layer" id="staticCoverStickerLayer"></div>
+        </div>
+        <div class="spread page-flip-root" id="spread" aria-label="Notebook pages">
+          <div class="binding" aria-hidden="true"><div class="coil" id="coil"></div></div>
+        </div>
+      </div>
+    </section>
+    <footer class="controls" id="controls" hidden>
+      <button class="page-button" id="previousButton" aria-label="Turn to previous page">‹</button>
+      <span id="pageStatus">1 / 1</span>
+      <button class="page-button" id="nextButton" aria-label="Turn to next page">›</button>
+    </footer>
+    <p class="hint">Swipe, scroll sideways, or use <kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> to turn a page</p>
+  </main>
+  <div class="ambient-effects" id="ambientEffects" aria-label="Floating hearts and chicks"></div>
+
+  <div class="dialog-backdrop" id="dialogBackdrop" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+      <button class="dialog-close" id="closeDialog" aria-label="Close">×</button>
+      <p class="dialog-label">keep this one close</p>
+      <h1 id="dialogTitle">New page</h1>
+      <form id="memoryForm">
+        <label>Memory title<input id="memoryTitle" maxlength="70" required placeholder="Our sunny afternoon"></label>
+        <label>Date<input id="memoryDate" type="date"></label>
+        <label>Your note<textarea id="memoryText" maxlength="500" rows="4" placeholder="What do you want to remember?"></textarea></label>
+        <div class="dialog-actions"><button class="cancel-button" id="cancelDialog" type="button">Cancel</button><button class="save-button" type="submit">Save memory</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="emoji-picker" id="emojiPicker" role="dialog" aria-label="Choose a page emoji" hidden>
+    <div class="emoji-picker-heading"><span>Add a sticker</span><button type="button" id="closeEmojiPicker" aria-label="Close emoji picker">×</button></div>
+    <p class="emoji-picker-hint">Choose an emoji, then tap any page to place it there.</p>
+    <div class="emoji-options" aria-label="Suggested emojis">
+      <button type="button" data-emoji="💖">💖</button><button type="button" data-emoji="💕">💕</button><button type="button" data-emoji="🌸">🌸</button><button type="button" data-emoji="🌷">🌷</button><button type="button" data-emoji="🦋">🦋</button><button type="button" data-emoji="✨">✨</button><button type="button" data-emoji="🐻">🐻</button><button type="button" data-emoji="🎀">🎀</button><button type="button" data-emoji="⭐">⭐</button><button type="button" data-emoji="☁️">☁️</button>
+    </div>
+    <form id="customEmojiForm"><label for="customEmoji">Or paste any emoji</label><div><input id="customEmoji" maxlength="12" autocomplete="off" placeholder="Type or paste an emoji"><button id="addCustomEmojiButton" type="button">Add</button></div></form>
+  </div>
+  <div id="emojiPlacementGhost" class="emoji-placement-ghost" aria-hidden="true" hidden></div>
+  <div id="photoPlacementGhost" class="photo-placement-ghost" aria-hidden="true" hidden><img alt=""></div>
+  <canvas id="heartBurst" class="heart-burst" aria-hidden="true" hidden></canvas>
+  <div class="toast" id="toast" role="status"></div>
+  </div>
+</body>
+</html>
